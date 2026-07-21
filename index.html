@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Surprise ✨</title>
+
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+
+    <div id="container">
+
+        <!-- Typing Message -->
+        <p id="msg"></p>
+
+        <!-- Button -->
+        <button id="button" onclick="startSurprise()">
+            🤗
+        </button>
+
+        <!-- Countdown -->
+        <p id="countdown"></p>
+
+    </div>
+
+
+    <script>
+
+        // Typing Message
+        const message =
+            "✨ I want to say something click the below symbol...";
+
+        let index = 0;
+
+        function typeMessage() {
+
+            if (index < message.length) {
+
+                document.getElementById("msg").innerHTML +=
+                    message.charAt(index);
+
+                index++;
+
+                setTimeout(typeMessage, 100);
+
+            }
+
+        }
+
+        typeMessage();
+
+
+        // Button Click
+        function startSurprise() {
+
+            // Hide the button
+            document.getElementById("button").style.display = "none";
+
+            // Start countdown
+            let count = 3;
+
+            document.getElementById("countdown").innerHTML = count;
+
+            let countdownTimer = setInterval(function () {
+
+                count--;
+
+                if (count > 0) {
+
+                    document.getElementById("countdown").innerHTML =
+                        count;
+
+                } else {
+
+                    clearInterval(countdownTimer);
+
+                    // Immediately redirect to wish page
+                    window.location.href = "wish.html";
+
+                }
+
+            }, 1000);
+
+        }
+
+    </script>
+
+</body>
+
+</html>
